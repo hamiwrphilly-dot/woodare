@@ -254,7 +254,7 @@ class QuadcopterEnvCfg(DirectRLEnvCfg):
 
     rewards = {}
 
-    randomize_domian = True
+    randomize_domain = True
 
     # Strategy class for custom rewards, observations, and resets
     strategy_class: type[DefaultQuadcopterStrategy] = DefaultQuadcopterStrategy
@@ -383,16 +383,27 @@ class QuadcopterEnv(DirectRLEnv):
         # self._tau_m_value = self.cfg.tau_m
 
 
-        self._twr_value = self.cfg.thrust_to_weight
-        self._k_aero_xy_value = self.cfg.k_aero_xy
-        self._k_aero_z_value = self.cfg.k_aero_z
-        self._kp_omega_rp_value = self.cfg.kp_omega_rp
-        self._ki_omega_rp_value = self.cfg.ki_omega_rp
-        self._kd_omega_rp_value = self.cfg.kd_omega_rp
-        self._kp_omega_y_value = self.cfg.kp_omega_y
-        self._ki_omega_y_value = self.cfg.ki_omega_y
-        self._kd_omega_y_value = self.cfg.kd_omega_y
+        self._twr_value = self.cfg.thrust_to_weight * 1.0
+        self._k_aero_xy_value = self.cfg.k_aero_xy * 1.0
+        self._k_aero_z_value = self.cfg.k_aero_z * 1.0
+        self._kp_omega_rp_value = self.cfg.kp_omega_rp * 1.0
+        self._ki_omega_rp_value = self.cfg.ki_omega_rp * 1.0
+        self._kd_omega_rp_value = self.cfg.kd_omega_rp * 1.0
+        self._kp_omega_y_value = self.cfg.kp_omega_y * 0.85
+        self._ki_omega_y_value = self.cfg.ki_omega_y * 0.85
+        self._kd_omega_y_value = self.cfg.kd_omega_y * 0.7
         self._tau_m_value = self.cfg.tau_m
+
+        # self._twr_value = self.cfg.thrust_to_weight
+        # self._k_aero_xy_value = self.cfg.k_aero_xy
+        # self._k_aero_z_value = self.cfg.k_aero_z
+        # self._kp_omega_rp_value = self.cfg.kp_omega_rp
+        # self._ki_omega_rp_value = self.cfg.ki_omega_rp
+        # self._kd_omega_rp_value = self.cfg.kd_omega_rp
+        # self._kp_omega_y_value = self.cfg.kp_omega_y
+        # self._ki_omega_y_value = self.cfg.ki_omega_y
+        # self._kd_omega_y_value = self.cfg.kd_omega_y
+        # self._tau_m_value = self.cfg.tau_m
 
         # Initialize the strategy for rewards, observations, and resets
         # Strategy __init__ may set fixed parameter values using the _value attributes above

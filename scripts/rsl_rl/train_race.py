@@ -135,15 +135,15 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # }
 
     progress_gate_reward_scale = 1.5         # Reward for getting closer to gate
-    gate_pass_reward_scale = 10.0             # Large bonus for passing through gate
-    velocity_forward_reward_scale = 4.0#1.0       # Encourage fast forward motion
+    gate_pass_reward_scale = 9.5             # Large bonus for passing through gate
+    velocity_forward_reward_scale = 2.5#last 3.0       # Encourage fast forward motion
 
     # Orientation and navigation (medium weight)
     heading_alignment_reward_scale = 0.5#0.3      # Reward for pointing toward gate
 
     # Stability and control (low weight - penalize bad behavior)
-    tilt_reward_scale = 0.1                   # Penalize excessive roll/pitch
-    ang_vel_reward_scale = 0.04               # Penalize excessive angular velocity
+    tilt_reward_scale = 0.12                   # Penalize excessive roll/pitch
+    ang_vel_reward_scale = 0.06               # Penalize excessive angular velocity
     # tilt_reward_scale = 0.1                   # Penalize excessive roll/pitch
     # ang_vel_reward_scale = 0.04               # Penalize excessive angular velocity
     height_reward_scale = 0.15                 # Penalize deviating from target height
@@ -165,9 +165,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 
     speed_reward_scale = 1.5 
 
-    low_altitude_reward_scale = 2.0
+    low_altitude_reward_scale = 2.5
 
-    ctrl_reward_scale = 1.0
+    ctrl_reward_scale = 1.1
 
     # Assemble rewards dictionary
     rewards = {
