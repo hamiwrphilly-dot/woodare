@@ -1,0 +1,134 @@
+--- git status ---
+On branch zehua/make-robust-to-env-setup
+Your branch is up to date with 'origin/zehua/make-robust-to-env-setup'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   scripts/rsl_rl/train_race.py
+	modified:   src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_env.py
+	modified:   src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_strategies.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	logs/rsl_rl/quadcopter_direct/2026-04-02_17-09-39/
+	logs/rsl_rl/quadcopter_direct/2026-04-02_17-13-31/
+	logs/rsl_rl/quadcopter_direct/2026-04-02_17-45-43/
+	logs/rsl_rl/quadcopter_direct/2026-04-02_18-39-07/
+	logs/rsl_rl/quadcopter_direct/2026-04-02_19-30-28/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/scripts/rsl_rl/train_race.py b/scripts/rsl_rl/train_race.py
+index 068a7c9..445dbfd 100644
+--- a/scripts/rsl_rl/train_race.py
++++ b/scripts/rsl_rl/train_race.py
+@@ -135,15 +135,15 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
+     # }
+ 
+     progress_gate_reward_scale = 1.5         # Reward for getting closer to gate
+-    gate_pass_reward_scale = 10.0             # Large bonus for passing through gate
+-    velocity_forward_reward_scale = 4.0#1.0       # Encourage fast forward motion
++    gate_pass_reward_scale = 9.5             # Large bonus for passing through gate
++    velocity_forward_reward_scale = 2.5#last 3.0       # Encourage fast forward motion
+ 
+     # Orientation and navigation (medium weight)
+     heading_alignment_reward_scale = 0.5#0.3      # Reward for pointing toward gate
+ 
+     # Stability and control (low weight - penalize bad behavior)
+-    tilt_reward_scale = 0.1                   # Penalize excessive roll/pitch
+-    ang_vel_reward_scale = 0.04               # Penalize excessive angular velocity
++    tilt_reward_scale = 0.12                   # Penalize excessive roll/pitch
++    ang_vel_reward_scale = 0.06               # Penalize excessive angular velocity
+     # tilt_reward_scale = 0.1                   # Penalize excessive roll/pitch
+     # ang_vel_reward_scale = 0.04               # Penalize excessive angular velocity
+     height_reward_scale = 0.15                 # Penalize deviating from target height
+@@ -165,9 +165,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
+ 
+     speed_reward_scale = 1.5 
+ 
+-    low_altitude_reward_scale = 2.0
++    low_altitude_reward_scale = 2.5
+ 
+-    ctrl_reward_scale = 1.0
++    ctrl_reward_scale = 1.1
+ 
+     # Assemble rewards dictionary
+     rewards = {
+diff --git a/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_env.py b/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_env.py
+index fff66c2..98cd176 100644
+--- a/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_env.py
++++ b/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_env.py
+@@ -254,7 +254,7 @@ class QuadcopterEnvCfg(DirectRLEnvCfg):
+ 
+     rewards = {}
+ 
+-    randomize_domian = True
++    randomize_domain = True
+ 
+     # Strategy class for custom rewards, observations, and resets
+     strategy_class: type[DefaultQuadcopterStrategy] = DefaultQuadcopterStrategy
+@@ -371,28 +371,28 @@ class QuadcopterEnv(DirectRLEnv):
+         # self._tau_m_value = self.cfg.tau_m
+ 
+ 
+-        # self._twr_value = self.cfg.thrust_to_weight * 1.05
+-        # self._k_aero_xy_value = self.cfg.k_aero_xy * 0.5
+-        # self._k_aero_z_value = self.cfg.k_aero_z * 0.5
+-        # self._kp_omega_rp_value = self.cfg.kp_omega_rp * 1.15
+-        # self._ki_omega_rp_value = self.cfg.ki_omega_rp * 1.15
+-        # self._kd_omega_rp_value = self.cfg.kd_omega_rp * 1.3
+-        # self._kp_omega_y_value = self.cfg.kp_omega_y * 1.15
+-        # self._ki_omega_y_value = self.cfg.ki_omega_y * 1.15
+-        # self._kd_omega_y_value = self.cfg.kd_omega_y * 1.3
+-        # self._tau_m_value = self.cfg.tau_m
++        self._twr_value = self.cfg.thrust_to_weight * 1.05
++        self._k_aero_xy_value = self.cfg.k_aero_xy * 0.5
++        self._k_aero_z_value = self.cfg.k_aero_z * 0.5
++        self._kp_omega_rp_value = self.cfg.kp_omega_rp * 1.15
++        self._ki_omega_rp_value = self.cfg.ki_omega_rp * 1.15
++        self._kd_omega_rp_value = self.cfg.kd_omega_rp * 1.3
++        self._kp_omega_y_value = self.cfg.kp_omega_y * 1.15
++        self._ki_omega_y_value = self.cfg.ki_omega_y * 1.15
++        self._kd_omega_y_value = self.cfg.kd_omega_y * 1.3
++        self._tau_m_value = self.cfg.tau_m
+ 
+ 
+-        self._twr_value = self.cfg.thrust_to_weight
+-        self._k_aero_xy_value = self.cfg.k_aero_xy
+-        self._k_aero_z_value = self.cfg.k_aero_z
+-        self._kp_omega_rp_value = self.cfg.kp_omega_rp
+-        self._ki_omega_rp_value = self.cfg.ki_omega_rp
+-        self._kd_omega_rp_value = self.cfg.kd_omega_rp
+-        self._kp_omega_y_value = self.cfg.kp_omega_y
+-        self._ki_omega_y_value = self.cfg.ki_omega_y
+-        self._kd_omega_y_value = self.cfg.kd_omega_y
+-        self._tau_m_value = self.cfg.tau_m
++        # self._twr_value = self.cfg.thrust_to_weight
++        # self._k_aero_xy_value = self.cfg.k_aero_xy
++        # self._k_aero_z_value = self.cfg.k_aero_z
++        # self._kp_omega_rp_value = self.cfg.kp_omega_rp
++        # self._ki_omega_rp_value = self.cfg.ki_omega_rp
++        # self._kd_omega_rp_value = self.cfg.kd_omega_rp
++        # self._kp_omega_y_value = self.cfg.kp_omega_y
++        # self._ki_omega_y_value = self.cfg.ki_omega_y
++        # self._kd_omega_y_value = self.cfg.kd_omega_y
++        # self._tau_m_value = self.cfg.tau_m
+ 
+         # Initialize the strategy for rewards, observations, and resets
+         # Strategy __init__ may set fixed parameter values using the _value attributes above
+diff --git a/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_strategies.py b/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_strategies.py
+index 7fe32af..d3f87c7 100644
+--- a/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_strategies.py
++++ b/src/isaac_quad_sim2real/tasks/race/config/crazyflie/quadcopter_strategies.py
+@@ -243,7 +243,7 @@ class DefaultQuadcopterStrategy:
+                 # "height": -height_penalty * self.env.rew["height_reward_scale"],
+                 "wrong_direction": -wrong_direction_penalty * self.env.rew['wrong_direction_reward_scale'],
+                 "low_altitude": -downward_velocity_penalty * self.env.rew["low_altitude_reward_scale"],
+-                "ctrl_penalty": -ctrl_penalty * self.env.rew["ctrl_reward_scale"],
++                "ctrl": -ctrl_penalty * self.env.rew["ctrl_reward_scale"],
+             }
+             
+             reward = torch.sum(torch.stack(list(rewards.values())), dim=0)
